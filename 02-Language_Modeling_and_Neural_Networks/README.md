@@ -3,7 +3,7 @@
 ![Phase 2: Language Modeling and Neural Networks](https://capsule-render.vercel.app/api?type=waving&color=0:18181B,100:3F3F46&height=220&section=header&text=Phase:%20Language%20Modeling%20and%20Neural%20Networks&fontSize=34&fontColor=FFFFFF&fontAlignY=38&animation=fadeIn&desc=From%20counting%20bigrams%20to%20the%20first%20neural%20language%20model&descSize=16&descAlignY=62)
 
 **Made with ❤️ by [Ayush Kumar Singh](https://github.com/Ayush-2703)**
-
+ 
 *[`Natural_Language_Processing`](../README.md) — a topic-wise, theory-to-implementation NLP curriculum*
 
 </div>
