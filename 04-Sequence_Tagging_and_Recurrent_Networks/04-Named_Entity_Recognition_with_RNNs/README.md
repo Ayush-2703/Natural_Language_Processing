@@ -1,5 +1,5 @@
 # 4.4 — Named Entity Recognition Basics and NER utilizing RNNs
-
+ 
 ## 1. The BIO annotation scheme
 
 NER assigns typed labels to **spans** of text — "New York" is a LOC, "Apple Inc." is an ORG, "Barack Obama" is a PER — rather than to individual tokens. Converting a span-labelling task into a token-labelling task (so it can be handled by the same sequence models as POS tagging) requires the **BIO** scheme: the first token of an entity gets a `B-TYPE` tag (B = Beginning), subsequent tokens of the same entity get `I-TYPE` (I = Inside), and non-entity tokens get `O`. The CoNLL-2002 corpus used here has four entity types: LOC, ORG, PER, MISC — giving 9 distinct tags total.
