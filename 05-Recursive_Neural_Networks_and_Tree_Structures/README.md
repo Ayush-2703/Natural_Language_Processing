@@ -62,7 +62,7 @@ Each topic folder contains its own `README.md`, `implementation.py`, and `explan
 
 ## Dataset and Scope
 
-The current implementations use constituency parses from NLTK's **Penn Treebank**. Topic 5.5 assigns weak binary sentiment labels with a small hand-written positive/negative word list; these labels are a teaching convenience and are not the Stanford Sentiment Treebank benchmark. The published RNTN paper's SST results are historical context only.
+The current implementations use constituency parses from NLTK's **Penn Treebank**. Topic 5.1 uses toy labeled phrases; Topics 5.3–5.5 assign weak binary sentiment labels with a small hand-written positive/negative word list. These labels are teaching conveniences, not Stanford Sentiment Treebank annotations or benchmark results. The published RNTN paper's SST results are historical context only.
 
 ## Build Progress
 
@@ -96,7 +96,7 @@ These references anchor the topics above; each topic README cites the relevant s
 2. Socher, R., Lin, C. C., Ng, A., & Manning, C. (2011). *Parsing Natural Scenes and Natural Language with Recursive Neural Networks.* ICML. (Already the root README's anchor reference for this phase — the Tree Neural Network architecture Topic 5.3 plans to implement.)
 3. Vinyals, O., Kaiser, Ł., Koo, T., Petrov, S., Sutskever, I., & Hinton, G. (2015). *Grammar as a Foreign Language.* NeurIPS. (Linearizing parse trees into sequences for a seq2seq model — directly relevant to Topic 5.4's planned scope.)
 4. Tai, K. S., Socher, R., & Manning, C. D. (2015). *Improved Semantic Representations from Tree-Structured Long Short-Term Memory Networks.* ACL. (Tree-LSTM — a natural extension once Topics 5.3–5.4 establish tree-structured composition and tree-to-sequence conversion.)
-5. Socher, R., Perelygin, A., Wu, J., Chuang, J., Manning, C. D., Ng, A., & Potts, C. (2013). *Recursive Deep Models for Semantic Compositionality Over a Sentiment Treebank.* EMNLP. (Already the root README's anchor reference for this phase — the RNTN architecture and the Sentiment Treebank dataset, both planned for Topic 5.5.)
+5. Socher, R., Perelygin, A., Wu, J., Chuang, J., Manning, C. D., Ng, A., & Potts, C. (2013). *Recursive Deep Models for Semantic Compositionality Over a Sentiment Treebank.* EMNLP. (The original RNTN paper and SST benchmark, included here as historical context; this repository's demo does not use SST.)
 
 ## Navigate
 
