@@ -34,7 +34,7 @@ tfidf(t, d) = tf(t, d) × idf(t)
 
 produces a vector per document where common words are suppressed and rare, document-specific words stand out. The worked example below shows this concretely on three one-sentence toy documents — note how `"the"`, present in all three, is zeroed out, while `"dog"`, present in only one, would dominate that document's vector if it appeared more than once.
 
-![TF-IDF worked example](images/tfidf_worked_example.png)
+![TF-IDF worked example](Image/tfidf_worked_example.png)
 
 This is, historically, the field's first systematic answer to "how do I turn a document into a vector?" (Sparck Jones, 1972; Salton & Buckley, 1988) — entirely count-based, with no learning involved. It is also the conceptual ancestor of Module III's count-based methods: a TF-IDF matrix and a PMI matrix (Topic 3.7) are both, fundamentally, reweighted co-occurrence statistics; GloVe (Topic 3.5–3.6) can be seen as factorising something in that same family.
 
@@ -97,3 +97,4 @@ s(i) = (b(i) - a(i)) / max(a(i), b(i))
 <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0B0C0E,50:363B45,100:586174&height=70&section=footer" width="100%"/>
 
 </div>
+

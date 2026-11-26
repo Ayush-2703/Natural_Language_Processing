@@ -11,7 +11,7 @@ any high-level tf.keras.layers/model.fit() convenience, using only:
     @tf.function        -- traces a Python function into a static graph
                             (TensorFlow's modern descendant of exactly what
                             Theano did explicitly and eagerly required you
-                            to declare up front -- see theory.md)
+                            to declare up front -- see README.md)
 
 The dataset is a small, hand-written, self-contained toy sentiment set (no
 external corpus download needed -- this topic is about the framework, not
@@ -27,7 +27,7 @@ import numpy as np
 import tensorflow as tf
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-IMAGE_DIR = os.path.join(HERE, "images")
+IMAGE_DIR = os.path.join(HERE, "Image")
 os.makedirs(IMAGE_DIR, exist_ok=True)
 
 tf.random.set_seed(42)
@@ -94,7 +94,7 @@ def build_bow_features(positive, negative):
 class GraphLogisticRegression:
     """No tf.keras.layers.Dense, no model.fit() -- every node of the
     computational graph (the matmul, the bias add, the sigmoid, the loss)
-    is written out explicitly, exactly as theory.md's diagram shows it."""
+    is written out explicitly, exactly as README.md's diagram shows it."""
 
     def __init__(self, n_features):
         self.W = tf.Variable(tf.random.normal([n_features, 1], stddev=0.05), name="W")
@@ -130,7 +130,7 @@ def train_step_graph(model, X, y, optimizer):
     into a static tf.Graph the first time it's called, then replays that
     graph directly on every subsequent call -- this is TensorFlow's modern
     answer to exactly what Theano required you to do explicitly and always:
-    build the graph, then run it. See theory.md section 3."""
+    build the graph, then run it. See README.md section 3."""
     with tf.GradientTape() as tape:
         loss = model.loss(X, y)
     grads = tape.gradient(loss, model.trainable_variables())
@@ -235,3 +235,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

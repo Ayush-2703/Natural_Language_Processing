@@ -32,7 +32,7 @@ from torch.nn.utils.rnn import pack_padded_sequence, pad_packed_sequence, pad_se
 from torch.utils.data import DataLoader, Dataset
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-IMAGE_DIR = os.path.join(HERE, "images")
+IMAGE_DIR = os.path.join(HERE, "Image")
 os.makedirs(IMAGE_DIR, exist_ok=True)
 
 SEED = 42
@@ -249,3 +249,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

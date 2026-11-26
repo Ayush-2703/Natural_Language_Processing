@@ -23,13 +23,13 @@ from scipy.sparse.linalg import svds
 from sklearn.preprocessing import normalize
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-IMAGE_DIR = os.path.join(HERE, "images")
+IMAGE_DIR = os.path.join(HERE, "Image")
 os.makedirs(IMAGE_DIR, exist_ok=True)
 
-DATASET_PATH = os.path.join(HERE, "..", "3.1-Word-Embeddings-CBOW-and-SkipGram", "artifacts", "word2vec_dataset.pkl")
-COOC_PATH = os.path.join(HERE, "..", "3.4-Matrix-Factorization-for-Word-Representations", "artifacts", "cooc_matrix.npy")
+DATASET_PATH = os.path.join(HERE, "..", "01-Word_Embeddings_CBOW_and_SkipGram", "artifacts", "word2vec_dataset.pkl")
+COOC_PATH = os.path.join(HERE, "..", "04-Matrix_Factorization_for_Word_Representations", "artifacts", "cooc_matrix.npy")
 # Topic 3.3's NumPy SGNS vectors (saved to disk if available; recomputed if not)
-NUMPY_EMB_PATH = os.path.join(HERE, "..", "3.3-Implementing-Word2Vec-NumPy-and-TensorFlow", "artifacts", "sgns_numpy_embeddings.npy")
+NUMPY_EMB_PATH = os.path.join(HERE, "..", "03-Implementing_Word2Vec_NumPy_and_TensorFlow", "artifacts", "sgns_numpy_embeddings.npy")
 SEED = 42
 
 
@@ -273,3 +273,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

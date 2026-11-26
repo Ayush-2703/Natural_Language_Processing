@@ -1,6 +1,6 @@
 # Explanation: Introduction to Word Vectors and Analogies
 
-A section-by-section walkthrough of `implementation.py`. Read `theory.md` first — this file assumes you know what cosine similarity and 3CosAdd analogy solving are, and focuses on *why the code is written the way it is*.
+A section-by-section walkthrough of `implementation.py`. Read `README.md` first — this file assumes you know what cosine similarity and 3CosAdd analogy solving are, and focuses on *why the code is written the way it is*.
 
 ## Imports and paths
 
@@ -68,7 +68,7 @@ raw = torch.tensor(keyed_vectors.vectors, dtype=torch.float32)
 self.vectors = F.normalize(raw, dim=1)
 ```
 
-`keyed_vectors.vectors` is gensim's raw embedding matrix as a NumPy array, shape `(vocab_size, 100)`. Wrapping it in a `torch.tensor` and calling `F.normalize(..., dim=1)` L2-normalises **every row independently** (`dim=1` is the embedding-dimension axis) — this is the "normalise once" optimisation from `theory.md` section 3: after this line, a plain dot product between any two rows of `self.vectors` *is* their cosine similarity, with no further division needed anywhere downstream.
+`keyed_vectors.vectors` is gensim's raw embedding matrix as a NumPy array, shape `(vocab_size, 100)`. Wrapping it in a `torch.tensor` and calling `F.normalize(..., dim=1)` L2-normalises **every row independently** (`dim=1` is the embedding-dimension axis) — this is the "normalise once" optimisation from `README.md` section 3: after this line, a plain dot product between any two rows of `self.vectors` *is* their cosine similarity, with no further division needed anywhere downstream.
 
 ```python
 def nearest(self, query_vec, exclude=(), topn=8):
@@ -89,7 +89,7 @@ def analogy(self, a, b, c, topn=5):
     return self.nearest(query, exclude={a, b, c}, topn=topn)
 ```
 
-This is 3CosAdd from `theory.md`, written exactly as the math reads: `vec(b) - vec(a) + vec(c)`, then nearest-neighbour search excluding the three words that defined the query.
+This is 3CosAdd from `README.md`, written exactly as the math reads: `vec(b) - vec(a) + vec(c)`, then nearest-neighbour search excluding the three words that defined the query.
 
 ## 4. Evaluation
 
@@ -114,10 +114,11 @@ Analogy accuracy on this 7-item curated set: top-1 = 4/7, top-5 = 6/7
   [miss]  write:writer :: act:actor -> ['directorial', 'ronin', 'eszterhas', 'mykelti', 'mcconaughey']
 ```
 
-Three of the four inflectional/comparative analogies (plurals, comparatives) hit on the first try — these patterns are extremely frequent and grammatically regular, so even ~4M tokens is enough signal. `man:woman::king:queen` is a top-5 hit, landing behind two Biblical queens for exactly the reason `theory.md` discusses. `write:writer::act:actor` is a genuine miss — derivational morphology (verb → agentive noun) is a much sparser pattern than pluralisation, and the model simply hasn't seen enough examples of it to have learned a clean linear direction. This is real behaviour, not a cherry-picked failure.
+Three of the four inflectional/comparative analogies (plurals, comparatives) hit on the first try — these patterns are extremely frequent and grammatically regular, so even ~4M tokens is enough signal. `man:woman::king:queen` is a top-5 hit, landing behind two Biblical queens for exactly the reason `README.md` discusses. `write:writer::act:actor` is a genuine miss — derivational morphology (verb → agentive noun) is a much sparser pattern than pluralisation, and the model simply hasn't seen enough examples of it to have learned a clean linear direction. This is real behaviour, not a cherry-picked failure.
 
 ## 5. Visualisations
 
-`plot_similarity_heatmap` computes the full pairwise cosine-similarity matrix for ten chosen words and renders it with `imshow` plus per-cell text annotations — useful for spotting structure (`man`–`woman` at 0.70, `good`–`bad` at 0.65) that single analogy tests don't show as directly: near-antonyms cluster *together*, not apart, exactly as `theory.md` warns. `plot_analogy_bars` takes one analogy's top-6 candidates and renders them as a horizontal bar chart, colouring the expected answer green wherever it appears — this is the figure that makes the "queen is rank 3, behind two Biblical names" result immediately legible rather than just a line of printed text.
+`plot_similarity_heatmap` computes the full pairwise cosine-similarity matrix for ten chosen words and renders it with `imshow` plus per-cell text annotations — useful for spotting structure (`man`–`woman` at 0.70, `good`–`bad` at 0.65) that single analogy tests don't show as directly: near-antonyms cluster *together*, not apart, exactly as `README.md` warns. `plot_analogy_bars` takes one analogy's top-6 candidates and renders them as a horizontal bar chart, colouring the expected answer green wherever it appears — this is the figure that makes the "queen is rank 3, behind two Biblical names" result immediately legible rather than just a line of printed text.
 
-Both images are saved into `images/` as `similarity_heatmap.png` and `analogy_king_queen.png`, alongside the conceptual `parallelogram_concept.png` referenced from `theory.md`.
+Both images are saved into `Image/` as `similarity_heatmap.png` and `analogy_king_queen.png`, alongside the conceptual `parallelogram_concept.png` referenced from `README.md`.
+

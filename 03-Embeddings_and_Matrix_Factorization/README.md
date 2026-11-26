@@ -20,7 +20,7 @@
 - [Results Snapshot](#results-snapshot)
 - [Highlights Gallery](#highlights-gallery)
 - [Getting Started](#getting-started)
-- [Known Issues](#known-issues)
+- [Implementation Notes](#implementation-notes)
 - [Key References](#key-references)
 - [Navigate](#navigate)
 - [License](#license)
@@ -87,7 +87,7 @@ Each populated topic folder follows Phase 1's four-part pattern: **`README.md`**
 │
 ├── 02-Word2Vec_Hierarchical_Softmax_and_Negative_Sampling/
 │   ├── README.md              — theory: Huffman-tree hierarchical softmax, negative sampling, subsampling
-│   ├── implementation.py      — loads Topic 3.1's cached dataset (see Known Issues)
+│   ├── implementation.py      — loads Topic 3.1's cached dataset (or rebuilds it if missing)
 │   ├── explanation.md
 │   └── Image/
 │       ├── huffman_depth_distribution.png
@@ -98,7 +98,7 @@ Each populated topic folder follows Phase 1's four-part pattern: **`README.md`**
 │
 ├── 03-Implementing_Word2Vec_NumPy_and_TensorFlow/
 │   ├── README.md              — theory: hand-derived SGNS gradients, gradient checking, SGD-vs-Adam pitfall
-│   ├── implementation.py      — loads Topic 3.1's cached dataset (see Known Issues)
+│   ├── implementation.py      — loads Topic 3.1's cached dataset (or rebuilds it if missing)
 │   ├── explanation.md
 │   └── Image/
 │       ├── gradient_check.png
@@ -106,7 +106,7 @@ Each populated topic folder follows Phase 1's four-part pattern: **`README.md`**
 │
 ├── 04-Matrix_Factorization_for_Word_Representations/
 │   ├── README.md              — theory: co-occurrence matrices, PPMI, SVD, Alternating Least Squares
-│   ├── implementation.py      — loads Topic 3.1's cached dataset (see Known Issues)
+│   ├── implementation.py      — loads Topic 3.1's cached dataset (or rebuilds it if missing)
 │   ├── explanation.md
 │   ├── artifacts/               (generated on first run — not committed)
 │   │   └── cooc_matrix.npy
@@ -124,7 +124,7 @@ Each populated topic folder follows Phase 1's four-part pattern: **`README.md`**
 │
 ├── 06-Implementing_GloVe_ALS_and_Gradient_Descent/
 │   ├── README.md              — theory: GloVe's weighted objective, ALS updates, AdaGrad
-│   ├── implementation.py      — loads Topics 3.1 & 3.4's cached artifacts (see Known Issues)
+│   ├── implementation.py      — loads Topics 3.1 & 3.4's cached artifacts
 │   ├── explanation.md
 │   └── Image/
 │       ├── analogy_comparison.png
@@ -132,7 +132,7 @@ Each populated topic folder follows Phase 1's four-part pattern: **`README.md`**
 │
 └── 07-Pointwise_Mutual_Information_PMI/
     ├── README.md              — theory: PMI / PPMI / SPPMI / NPMI, the empirical Levy–Goldberg check
-    ├── implementation.py      — loads Topics 3.1, 3.3 & 3.4's cached artifacts (see Known Issues)
+    ├── implementation.py      — loads Topics 3.1, 3.3 & 3.4's cached artifacts
     ├── explanation.md
     └── Image/
         ├── pmi_variants_overview.png
@@ -199,25 +199,24 @@ python -c "import nltk; [nltk.download(p) for p in ['punkt', 'brown', 'gutenberg
 cd 03-Embeddings_and_Matrix_Factorization
 ```
 
-Run order matters more here than in Phase 1, because several topics load artifacts a prior topic caches — **see [Known Issues](#known-issues) below before running 3.6 or 3.7**, as their cross-topic paths currently point at pre-rename folder names:
+Run order matters more here than in Phase 1, because several topics load artifacts a prior topic caches. Run topics 3.1 and 3.4 before topics 3.2, 3.3, 3.6, and 3.7 when you want to reuse their generated caches; implementations can rebuild missing inputs where supported.
 
 ```bash
 cd 01-Word_Embeddings_CBOW_and_SkipGram && python implementation.py && cd ..   # builds the shared vocab/dataset cache
 cd 02-Word2Vec_Hierarchical_Softmax_and_Negative_Sampling && python implementation.py && cd ..
 cd 03-Implementing_Word2Vec_NumPy_and_TensorFlow && python implementation.py && cd ..
 cd 04-Matrix_Factorization_for_Word_Representations && python implementation.py && cd ..   # builds the co-occurrence matrix cache
-cd 06-Implementing_GloVe_ALS_and_Gradient_Descent && python implementation.py && cd ..      # see Known Issues
-cd 07-Pointwise_Mutual_Information_PMI && python implementation.py && cd ..                 # see Known Issues
+cd 06-Implementing_GloVe_ALS_and_Gradient_Descent && python implementation.py && cd ..
+cd 07-Pointwise_Mutual_Information_PMI && python implementation.py && cd ..
 ```
 
 Topic 3.5 has no script to run — read its `README.md` and `explanation.md` for the derivation.
 
-## Known Issues
+## Implementation Notes
 
-Two things worth knowing before running this phase end to end, found while documenting it:
-
-- **Broken cross-topic paths in 3.6 and 3.7.** Both hardcode `DATASET_PATH` / `COOC_PATH` / `NUMPY_EMB_PATH` using the phase's old dot-notation folder names (e.g. `"3.1-Word-Embeddings-CBOW-and-SkipGram"`, `"3.4-Matrix-Factorization-for-Word-Representations"`), but the folders were since renamed to the current `01-...`, `03-...`, `04-...` scheme. Neither script has a fallback if the path is missing, so both will raise `FileNotFoundError` as committed. Topics 3.2, 3.3, and 3.4 reference the same old-style path but degrade gracefully (they rebuild the dataset from scratch if the cache isn't found), so only 3.6 and 3.7 are actually broken. Fix: update the three path constants in each file to the current folder names, or symlink the old names to the new ones.
-- **`images/` vs. `Image/` casing.** Every `implementation.py` in this phase writes generated plots to a lowercase `images/` folder, while the committed diagrams in this repo all live in a capitalized `Image/` folder. On a case-sensitive filesystem (Linux, GitHub Actions), re-running a script will create a second, separate `images/` folder rather than updating the existing one.
+- Cross-topic cache paths now use the current numbered folder names.
+- Implementations save generated figures to the same case-sensitive `Image/` directory used by committed figures.
+- Topic 3.5 is a conceptual overview and currently has no `implementation.py`.
 
 ## Key References
 
@@ -257,3 +256,4 @@ Each topic's own `README.md` cites the specific subset relevant to it, with addi
 <img src="https://capsule-render.vercel.app/api?type=waving&color=0:18181B,100:3F3F46&height=100&section=footer" width="100%"/>
 
 </div>
+

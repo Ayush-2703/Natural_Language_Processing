@@ -25,9 +25,9 @@ from torch.nn.utils.rnn import pad_sequence, pack_padded_sequence, pad_packed_se
 from torch.utils.data import DataLoader, Dataset
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-IMAGE_DIR = os.path.join(HERE, "images")
+IMAGE_DIR = os.path.join(HERE, "Image")
 DATASET_PATH = os.path.join(
-    HERE, "..", "4.1-Introduction-to-POS-Tagging", "artifacts", "pos_dataset.pkl"
+    HERE, "..", "01-Introduction_to_POS_Tagging", "artifacts", "pos_dataset.pkl"
 )
 os.makedirs(IMAGE_DIR, exist_ok=True)
 
@@ -41,7 +41,7 @@ def load_or_build_dataset():
     if os.path.exists(DATASET_PATH):
         with open(DATASET_PATH, "rb") as f:
             return pickle.load(f)
-    sys.path.insert(0, os.path.join(HERE, "..", "4.1-Introduction-to-POS-Tagging"))
+    sys.path.insert(0, os.path.join(HERE, "..", "01-Introduction_to_POS_Tagging"))
     from implementation import build_and_cache_dataset
     return build_and_cache_dataset()
 
@@ -225,3 +225,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

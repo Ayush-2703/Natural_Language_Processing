@@ -6,7 +6,7 @@ By the middle of 2014, two research groups had independently produced strong wor
 
 ## 2. The derivation
 
-Start from the negative sampling objective (Topic 3.2, theory.md section 2). SGNS trains a vector `v_w` per word (as centre word) and a vector `u_c` per word (as context word) to maximise, summed over all observed `(w, c)` pairs and `k` sampled negatives:
+Start from the negative sampling objective (Topic 3.2, README.md section 2). SGNS trains a vector `v_w` per word (as centre word) and a vector `u_c` per word (as context word) to maximise, summed over all observed `(w, c)` pairs and `k` sampled negatives:
 
 ```
 Σ_{(w,c) ∈ D} [ log σ(v_w · u_c)  +  k · E_{c'~ P_n} log σ(-v_w · u_{c'}) ]
@@ -51,3 +51,4 @@ What does the Levy & Goldberg proof tell us? SGNS factorises `PMI(w,c) - log k`.
 1. Levy, O., & Goldberg, Y. (2014). *Neural Word Embedding as Implicit Matrix Factorization.* NeurIPS. (The proof in section 2 follows this paper's Appendix A directly.)
 2. Pennington, J., Socher, R., & Manning, C. D. (2014). *GloVe: Global Vectors for Word Representation.* EMNLP. (Section 3 of that paper derives the co-occurrence ratio motivation and the GloVe objective.)
 3. Mikolov, T., et al. (2013). *Efficient Estimation of Word Representations in Vector Space.* ICLR Workshop. (The SGNS objective whose implicit matrix factorisation is analysed by Levy & Goldberg.)
+

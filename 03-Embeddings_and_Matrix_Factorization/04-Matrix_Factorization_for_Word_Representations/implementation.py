@@ -35,14 +35,14 @@ from scipy.sparse.linalg import svds
 from sklearn.preprocessing import normalize
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-IMAGE_DIR = os.path.join(HERE, "images")
+IMAGE_DIR = os.path.join(HERE, "Image")
 ARTIFACT_DIR = os.path.join(HERE, "artifacts")
 COOC_PATH = os.path.join(ARTIFACT_DIR, "cooc_matrix.npy")
 os.makedirs(IMAGE_DIR, exist_ok=True)
 os.makedirs(ARTIFACT_DIR, exist_ok=True)
 
 DATASET_PATH = os.path.join(
-    HERE, "..", "3.1-Word-Embeddings-CBOW-and-SkipGram", "artifacts", "word2vec_dataset.pkl"
+    HERE, "..", "01-Word_Embeddings_CBOW_and_SkipGram", "artifacts", "word2vec_dataset.pkl"
 )
 SEED = 42
 np.random.seed(SEED)
@@ -53,7 +53,7 @@ def load_or_build_dataset():
     if os.path.exists(DATASET_PATH):
         with open(DATASET_PATH, "rb") as f:
             return pickle.load(f)
-    sys.path.insert(0, os.path.join(HERE, "..", "3.1-Word-Embeddings-CBOW-and-SkipGram"))
+    sys.path.insert(0, os.path.join(HERE, "..", "01-Word_Embeddings_CBOW_and_SkipGram"))
     from implementation import build_and_cache_dataset
     return build_and_cache_dataset()
 
@@ -287,3 +287,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

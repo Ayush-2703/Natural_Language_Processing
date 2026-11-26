@@ -29,7 +29,7 @@ import nltk
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-IMAGE_DIR  = os.path.join(HERE, "images")
+IMAGE_DIR  = os.path.join(HERE, "Image")
 ARTIFACT_DIR = os.path.join(HERE, "artifacts")
 DATASET_PATH = os.path.join(ARTIFACT_DIR, "pos_dataset.pkl")
 os.makedirs(IMAGE_DIR, exist_ok=True)
@@ -236,3 +236,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

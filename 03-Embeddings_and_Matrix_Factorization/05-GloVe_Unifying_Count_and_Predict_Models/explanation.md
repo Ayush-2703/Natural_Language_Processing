@@ -4,7 +4,7 @@ Topic 3.5 has no `implementation.py` beyond a stub that prints three lines, beca
 
 ## How to read the Levy & Goldberg derivation
 
-The key step in `theory.md` section 2 is the "at the global optimum" claim. The SGNS objective, taken over the full corpus, can be written as a sum over unique `(w, c)` pairs:
+The key step in `README.md` section 2 is the "at the global optimum" claim. The SGNS objective, taken over the full corpus, can be written as a sum over unique `(w, c)` pairs:
 
 ```
 L = Σ_{(w,c)} [ #(w,c) · log σ(v_w · u_c)  +  k · #(w) · P_n(c) · log σ(-v_w · u_c) ]
@@ -33,3 +33,4 @@ If the proof is correct:
 - Topic 3.7's PMI matrix, computed directly from the co-occurrence counts, should correlate with the dot products of the SGNS embeddings trained in Topic 3.3 — which Topic 3.7 checks empirically.
 
 The practical takeaway: the "count-based vs. predictive" debate that occupied much of the NLP community in 2013–2014 was not wrong, but it was incomplete. The methods do differ in their *hyperparameters* (weighting, window size, dimensionality, noise distribution) and their *computational characteristics* (matrix factorisation is a one-shot linear algebra operation; SGNS trains iteratively on the corpus). But they do not differ in their *fundamental mathematical objective* — and knowing that tells you exactly where to look when one outperforms the other: not at the architecture, but at those hyperparameters.
+

@@ -32,13 +32,13 @@ import torch.nn.functional as F
 from torch.utils.data import DataLoader, TensorDataset
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-IMAGE_DIR = os.path.join(HERE, "images")
+IMAGE_DIR = os.path.join(HERE, "Image")
 ARTIFACT_DIR = os.path.join(HERE, "artifacts")
 DATASET_PATH = os.path.join(ARTIFACT_DIR, "word2vec_dataset.pkl")
 os.makedirs(IMAGE_DIR, exist_ok=True)
 os.makedirs(ARTIFACT_DIR, exist_ok=True)
 
-VOCAB_SIZE = 3000   # deliberately small -- see theory.md section 4
+VOCAB_SIZE = 3000   # deliberately small -- see README.md section 4
 WINDOW = 2
 SEED = 42
 torch.manual_seed(SEED)
@@ -378,3 +378,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

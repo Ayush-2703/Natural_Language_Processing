@@ -15,8 +15,8 @@
 - [Overview](#overview)
 - [The Arc of This Phase](#the-arc-of-this-phase)
 - [Topics at a Glance](#topics-at-a-glance)
-- [Planned Folder Structure](#planned-folder-structure)
-- [Datasets Planned for This Phase](#datasets-planned-for-this-phase)
+- [Repository Structure](#repository-structure)
+- [Dataset and Scope](#dataset-and-scope)
 - [Build Progress](#build-progress)
 - [Getting Started](#getting-started)
 - [Key References](#key-references)
@@ -36,65 +36,41 @@ This is also the phase that closes the loop on the classical-vs-neural pattern t
 
 **5.1** motivates the shift: why linear, left-to-right composition (an RNN's hidden state) can miss structure that's obvious from a parse tree, and introduces the recursive neural network as a composition function applied bottom-up over tree nodes rather than a chain-structured cell applied left to right.
 
-**5.2** covers how a sentence becomes a tree a network can actually consume — in practice, this means working with the Stanford Sentiment Treebank's already-parsed, binarized constituency trees (each labeled with sentiment at every node, not just the root) rather than running a parser from scratch, and describes the data format Topics 5.3–5.5 will build on.
+**5.2** covers how a sentence becomes a tree a network can consume. The current examples use parsed Penn Treebank trees from NLTK; they do not load the Stanford Sentiment Treebank or its per-node sentiment labels.
 
 **5.3** implements the Tree Neural Network itself: a single shared composition function, applied recursively — combine two children's vectors into their parent's vector, repeat up the tree — that turns a variable-shaped parse tree into one fixed-size vector at the root.
 
 **5.4** addresses a genuinely open question once you have tree-structured representations: how to convert or relate them back to sequences, for comparison with — or integration into — the sequence models built in Phase 4, in the spirit of linearizing parse-tree structure into a form a sequence model can consume or predict.
 
-**5.5** upgrades the plain Tree Neural Network to a **Recursive Neural Tensor Network** — adding a bilinear tensor term so a parent's representation can capture multiplicative interactions between its two children, not just their (additive) sum — and applies it to sentiment classification on the Sentiment Treebank, the setting Socher et al. (2013) introduced it for.
+**5.5** upgrades the plain Tree Neural Network to a **Recursive Neural Tensor Network** by adding a bilinear tensor term. Its current script is an architecture demonstration on Penn Treebank parses with weak binary labels from a small hand-written word list; it is not a benchmark evaluation on the Sentiment Treebank.
 
 ## Topics at a Glance
 
 | # | Topic | Folder | Planned to cover |
 |---|-------|--------|--------------------|
 | 5.1 | Introduction to Recursive Neural Networks | [`01-Introduction_to_Recursive_Neural_Networks`](01-Introduction_to_Recursive_Neural_Networks) | Why tree-structured composition differs from an RNN's chain-structured composition, and where it helps |
-| 5.2 | Parsing Sentences as Trees and Data Description for RNNs | [`02-Parsing_Sentences_as_Trees`](02-Parsing_Sentences_as_Trees) | Reading the Sentiment Treebank's pre-parsed constituency trees and their per-node sentiment labels |
+| 5.2 | Parsing Sentences as Trees and Data Description for RNNs | [`02-Parsing_Sentences_as_Trees`](02-Parsing_Sentences_as_Trees) | Loading and inspecting Penn Treebank parses from NLTK |
 | 5.3 | Tree Neural Network (TNN) utilizing Recursion | [`03-Tree_Neural_Networks_TNN`](03-Tree_Neural_Networks_TNN) | A shared recursive composition function applied bottom-up over parse trees |
 | 5.4 | Converting Trees to Sequences | [`04-Converting_Trees_to_Sequences`](04-Converting_Trees_to_Sequences) | Linearizing tree structure into sequence form, connecting back to Phase 4's sequence models |
-| 5.5 | Recursive Neural Tensor Networks (RNTN) | [`05-Recursive_Neural_Tensor_Networks_RNTN`](05-Recursive_Neural_Tensor_Networks_RNTN) | A bilinear-tensor composition function, trained for sentiment classification on the Sentiment Treebank |
+| 5.5 | Recursive Neural Tensor Networks (RNTN) | [`05-Recursive_Neural_Tensor_Networks_RNTN`](05-Recursive_Neural_Tensor_Networks_RNTN) | A bilinear-tensor composition function, demonstrated with weak labels on Penn Treebank parses |
 
-This mirrors the [lab-practicals mapping](../README.md#lab-practicals-mapping) already listed in the root README: Lab 15 (Recursive Tree Neural Network over parse trees) → Topic 5.3, Lab 16 (RNTN for sentiment on the Stanford Sentiment Treebank) → Topic 5.5.
+This mirrors the [lab-practicals mapping](../README.md#lab-practicals-mapping) already listed in the root README: Lab 15 (Recursive Tree Neural Network over parse trees) → Topic 5.3, Lab 16 (RNTN architecture demonstration with weak labels) → Topic 5.5.
 
-## Planned Folder Structure
+## Repository Structure
 
-Once populated, each topic will follow the same four-part pattern as Phases 1 and 3 — a theory `README.md`, a runnable `implementation.py`, a line-by-line `explanation.md`, and an `Image/` folder of diagrams and generated plots:
+Each topic folder contains its own `README.md`, `implementation.py`, and `explanation.md`. The `Image/` directory contains supporting figures.
 
-```
-05-Recursive_Neural_Networks_and_Tree_Structures/
-├── README.md                                    (this file)
-│
-├── 01-Introduction_to_Recursive_Neural_Networks/
-│   └── README.md            — currently empty; theory to be added
-│
-├── 02-Parsing_Sentences_as_Trees/
-│   └── README.md            — currently empty; theory, implementation.py,
-│                               explanation.md, and Image/ to be added
-│
-├── 03-Tree_Neural_Networks_TNN/
-│   └── README.md            — currently empty; theory, implementation.py,
-│                               explanation.md, and Image/ to be added
-│
-├── 04-Converting_Trees_to_Sequences/
-│   └── README.md            — currently empty; theory, implementation.py,
-│                               explanation.md, and Image/ to be added
-│
-└── 05-Recursive_Neural_Tensor_Networks_RNTN/
-    └── README.md            — currently empty; theory, implementation.py,
-                                 explanation.md, and Image/ to be added
-```
+## Dataset and Scope
 
-## Datasets Planned for This Phase
-
-Per the [root README's dataset table](../README.md#datasets-used), this phase is scoped to use the **Stanford Sentiment Treebank (SST)** via Hugging Face `datasets` — the original dataset Socher et al. (2013) introduced the RNTN for, which conveniently ships pre-parsed into binary constituency trees with a sentiment label at every node, not just the sentence root. That's exactly the tree-structured format Topics 5.2–5.5 are planned to consume, so no separate parsing step is expected to be needed.
+The current implementations use constituency parses from NLTK's **Penn Treebank**. Topic 5.5 assigns weak binary sentiment labels with a small hand-written positive/negative word list; these labels are a teaching convenience and are not the Stanford Sentiment Treebank benchmark. The published RNTN paper's SST results are historical context only.
 
 ## Build Progress
 
-- [ ] 5.1 — Introduction to Recursive Neural Networks: theory
-- [ ] 5.2 — Parsing Sentences as Trees and Data Description for RNNs: theory, implementation, explanation, diagrams
-- [ ] 5.3 — Tree Neural Networks (TNN): theory, implementation, explanation, diagrams
-- [ ] 5.4 — Converting Trees to Sequences: theory, implementation, explanation, diagrams
-- [ ] 5.5 — Recursive Neural Tensor Networks (RNTN): theory, implementation, explanation, diagrams
+- [x] 5.1 — Introduction to Recursive Neural Networks: README, implementation, explanation
+- [x] 5.2 — Parsing Sentences as Trees: README, implementation, explanation
+- [x] 5.3 — Tree Neural Networks (TNN): README, implementation, explanation
+- [x] 5.4 — Converting Trees to Sequences: README, implementation, explanation
+- [x] 5.5 — Recursive Neural Tensor Networks (RNTN): README, implementation, explanation
 
 ## Getting Started
 
@@ -110,11 +86,11 @@ source venv/bin/activate          # Windows: venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-The Stanford Sentiment Treebank is expected to be pulled via Hugging Face `datasets` on first run once Topic 5.2's implementation exists (`pip install datasets`, already covered if it's listed in `requirements.txt` once this phase is built out). There's no `implementation.py` to run in this phase yet — check the [Build Progress](#build-progress) checklist above for what's still outstanding.
+Each topic has an `implementation.py` in its topic folder. NLTK downloads the Penn Treebank data on first run; review each topic README for the exact scope and requirements.
 
 ## Key References
 
-These anchor the topics planned above; each topic's own `README.md` will cite the specific subset relevant to it once written.
+These references anchor the topics above; each topic README cites the relevant subset where available.
 
 1. Goller, C., & Küchler, A. (1996). *Learning Task-Dependent Distributed Representations by Backpropagation Through Structure.* ICNN. (The original recursive-neural-network / backprop-through-structure formulation underlying Topic 5.1.)
 2. Socher, R., Lin, C. C., Ng, A., & Manning, C. (2011). *Parsing Natural Scenes and Natural Language with Recursive Neural Networks.* ICML. (Already the root README's anchor reference for this phase — the Tree Neural Network architecture Topic 5.3 plans to implement.)
@@ -133,3 +109,4 @@ These anchor the topics planned above; each topic's own `README.md` will cite th
 <img src="https://capsule-render.vercel.app/api?type=waving&color=0:18181B,100:3F3F46&height=100&section=footer" width="100%"/>
 
 </div>
+

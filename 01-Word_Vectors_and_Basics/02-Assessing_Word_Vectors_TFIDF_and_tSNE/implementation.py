@@ -33,13 +33,13 @@ from sklearn.manifold import TSNE
 from sklearn.metrics import silhouette_score
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-IMAGE_DIR = os.path.join(HERE, "images")
+IMAGE_DIR = os.path.join(HERE, "Image")
 os.makedirs(IMAGE_DIR, exist_ok=True)
 
 # Reuse Topic 1.1's cached Word2Vec model (retrains automatically if absent,
 # so this script still runs standalone -- see explanation.md).
 W2V_PATH = os.path.join(
-    HERE, "..", "1.1-Introduction-to-Word-Vectors-and-Analogies", "artifacts", "word2vec_phase1.model"
+    HERE, "..", "01-Introduction_to_Word_Vectors_and_Analogies", "artifacts", "word2vec_phase1.model"
 )
 
 
@@ -116,7 +116,7 @@ def mean_pooled_w2v_document_vectors(texts, model):
 
 def assess_document_representation(X, labels, name, color_map, use_svd_first=False):
     """t-SNE for the *picture*; silhouette score in the original space for the
-    *number*. These must not be confused -- see theory.md section 4."""
+    *number*. These must not be confused -- see README.md section 4."""
     X_for_tsne = X
     if use_svd_first:
         # Standard practice: knock a very high-dimensional sparse matrix down
@@ -217,3 +217,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

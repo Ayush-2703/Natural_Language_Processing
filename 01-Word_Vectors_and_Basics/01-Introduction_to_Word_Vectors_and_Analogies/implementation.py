@@ -28,7 +28,7 @@ from nltk.corpus import brown, gutenberg, movie_reviews
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ARTIFACT_DIR = os.path.join(HERE, "artifacts")
-IMAGE_DIR = os.path.join(HERE, "images")
+IMAGE_DIR = os.path.join(HERE, "Image")
 MODEL_PATH = os.path.join(ARTIFACT_DIR, "word2vec_phase1.model")
 
 os.makedirs(ARTIFACT_DIR, exist_ok=True)
@@ -254,3 +254,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

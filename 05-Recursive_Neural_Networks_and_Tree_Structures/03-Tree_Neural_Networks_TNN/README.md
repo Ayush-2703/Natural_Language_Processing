@@ -14,6 +14,8 @@ where `W ∈ R^{d × 2d}` and `b ∈ R^d`. This is the same computation as a one
 
 On the Stanford Sentiment Treebank (SST), every constituent — not just the root — has a sentiment label. This means a single sentence provides supervision at dozens of tree nodes simultaneously. The loss is the sum of cross-entropy losses over all labelled nodes:
 
+The script in this repository does not use SST labels: it uses Penn Treebank parses and heuristic labels generated from a small sentiment word list. Treat its measurements as a toy demonstration, not as results on SST.
+
 ```
 L = Σ_{nodes v} CE(softmax(clf(h_v)), label_v)
 ```
@@ -24,3 +26,4 @@ This is crucial: without intermediate supervision, gradients must propagate from
 
 1. Socher, R., Lin, C. C., Ng, A., & Manning, C. (2011). *Parsing Natural Scenes and Natural Language with Recursive Neural Networks.* ICML.
 2. Socher, R., et al. (2013). *Recursive Deep Models for Semantic Compositionality Over a Sentiment Treebank.* EMNLP.
+

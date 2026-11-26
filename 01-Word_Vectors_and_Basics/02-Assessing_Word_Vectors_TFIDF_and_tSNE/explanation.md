@@ -3,7 +3,7 @@
 ## Reusing Topic 1.1's embeddings 
 
 ```python
-W2V_PATH = os.path.join(HERE, "..", "1.1-Introduction-to-Word-Vectors-and-Analogies",
+W2V_PATH = os.path.join(HERE, "..", "01-Introduction_to_Word_Vectors_and_Analogies",
                          "artifacts", "word2vec_phase1.model")
 ```
 
@@ -50,7 +50,7 @@ tsne = TSNE(n_components=2, perplexity=25, random_state=42, init="pca")
 X_2d = tsne.fit_transform(X_for_tsne)
 ```
 
-Notice that `silhouette_score` is computed on `X` — the *original* TF-IDF or Word2Vec matrix — never on `X_2d`. This is `theory.md` section 2's central warning, applied literally. `TruncatedSVD` to 50 dimensions is applied **only as a pre-processing step for the t-SNE input** (`X_for_tsne`), not for the metric: it works directly on TF-IDF's sparse matrix without densifying it (unlike PCA, which requires mean-centring and would force a 500×5000 dense array into memory for no real benefit here), and reducing 5,000 noisy sparse dimensions to 50 before the nonlinear t-SNE step is standard practice that makes the optimisation faster and less prone to chasing noise. The Word2Vec path skips this since 100 dimensions is already low enough for t-SNE to handle directly. `metric="cosine"` is used for TF-IDF's silhouette score because cosine is the natural metric for sparse, magnitude-sensitive count vectors (two documents of very different lengths but proportionally similar content should be "close"); for the SVD-reduced matrix this still applies since SVD does not change that the original features were count-derived.
+Notice that `silhouette_score` is computed on `X` — the *original* TF-IDF or Word2Vec matrix — never on `X_2d`. This is `README.md` section 2's central warning, applied literally. `TruncatedSVD` to 50 dimensions is applied **only as a pre-processing step for the t-SNE input** (`X_for_tsne`), not for the metric: it works directly on TF-IDF's sparse matrix without densifying it (unlike PCA, which requires mean-centring and would force a 500×5000 dense array into memory for no real benefit here), and reducing 5,000 noisy sparse dimensions to 50 before the nonlinear t-SNE step is standard practice that makes the optimisation faster and less prone to chasing noise. The Word2Vec path skips this since 100 dimensions is already low enough for t-SNE to handle directly. `metric="cosine"` is used for TF-IDF's silhouette score because cosine is the natural metric for sparse, magnitude-sensitive count vectors (two documents of very different lengths but proportionally similar content should be "close"); for the SVD-reduced matrix this still applies since SVD does not change that the original features were count-derived.
 
 ## Actual results, and why the two methods disagree
 
@@ -64,10 +64,11 @@ Document-level genre separation (higher = cleaner clusters):
 Word2Vec-by-POS silhouette = -0.027
 ```
 
-All three numbers are close to zero or slightly negative — by the strict definition in `theory.md` section 3, none of these representations cleanly separates *all* of its 15 (or 10, for POS) categories from each other in a way a generic clustering algorithm would recover unsupervised. That sounds like a disappointing result, but the actual t-SNE pictures (`tsne_tfidf_by_genre.png`, `tsne_word2vec_by_genre.png`, `word2vec_tsne_by_pos.png`, all in `images/`) tell a more specific and more useful story than the single aggregate number does:
+All three numbers are close to zero or slightly negative — by the strict definition in `README.md` section 3, none of these representations cleanly separates *all* of its 15 (or 10, for POS) categories from each other in a way a generic clustering algorithm would recover unsupervised. That sounds like a disappointing result, but the actual t-SNE pictures (`tsne_tfidf_by_genre.png`, `tsne_word2vec_by_genre.png`, `word2vec_tsne_by_pos.png`, all in `Image/`) tell a more specific and more useful story than the single aggregate number does:
 
 - **TF-IDF** cleanly isolates genres with a distinctive *vocabulary and function-word signature* — `news`, `editorial`, `hobbies`, and `reviews` each form a visually tight, separate region — while `fiction`, `adventure`, `mystery`, `romance`, and `belles_lettres` are mixed into one large central blob. That blob is not a failure of the method; those five genres genuinely are all narrative prose with heavily overlapping vocabulary, and TF-IDF is doing something close to the right thing by treating them as similar.
 - **Mean-pooled Word2Vec** draws a different line: there is a visible split between a "narrative/fiction" region and an "expository/informational" region that cuts cleanly across several of Brown's 15 specific genre boundaries without aligning with any single one of them. Averaging word vectors smooths over the exact-word-choice signal that TF-IDF exploits and instead surfaces a coarser semantic register — which is exactly why its silhouette score against the *fine-grained* 15-way label is worse, despite the picture showing real, coherent structure.
 - **Word2Vec by POS** shows the same pattern at the word level: numbers (`NUM`) and adpositions (`ADP`) form small, very tight, clearly separated clusters (these are small, closed, highly distributionally consistent classes), verbs (`VERB`) occupy a recognisable region, while adjectives, adverbs, and determiners overlap heavily in the centre — many of these words are genuinely ambiguous in the dominant-tag sense used here (a word tagged `ADJ` 55% of the time and `NOUN` 45% of the time gets a vector that reflects *both* uses, and ends up sitting between the two clusters as a result).
 
 The lesson worth taking from this topic is methodological as much as it is about word vectors specifically: a single global metric can hide real, locally-correct structure, and a quick "the silhouette score is bad" conclusion would have thrown away the actually-informative finding that each representation is picking up on a *different, equally real* kind of similarity.
+

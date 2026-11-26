@@ -36,11 +36,11 @@ import torch.nn.functional as F
 from torch.utils.data import DataLoader, TensorDataset
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-IMAGE_DIR = os.path.join(HERE, "images")
+IMAGE_DIR = os.path.join(HERE, "Image")
 os.makedirs(IMAGE_DIR, exist_ok=True)
 
 DATASET_PATH = os.path.join(
-    HERE, "..", "3.1-Word-Embeddings-CBOW-and-SkipGram", "artifacts", "word2vec_dataset.pkl"
+    HERE, "..", "01-Word_Embeddings_CBOW_and_SkipGram", "artifacts", "word2vec_dataset.pkl"
 )
 SEED = 42
 torch.manual_seed(SEED)
@@ -54,7 +54,7 @@ def load_or_build_dataset():
         with open(DATASET_PATH, "rb") as f:
             return pickle.load(f)
     print("No cached dataset found -- rebuilding from Topic 3.1's recipe...")
-    sys.path.insert(0, os.path.join(HERE, "..", "3.1-Word-Embeddings-CBOW-and-SkipGram"))
+    sys.path.insert(0, os.path.join(HERE, "..", "01-Word_Embeddings_CBOW_and_SkipGram"))
     from implementation import build_and_cache_dataset  # noqa: E402
     return build_and_cache_dataset()
 
@@ -478,3 +478,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

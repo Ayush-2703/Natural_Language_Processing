@@ -18,7 +18,7 @@ PMI can be negative (the pair co-occurs less than chance). **PPMI** (Positive PM
 
 ## 3. SVD factorisation
 
-Truncated SVD decomposes the PPMI matrix as `PPMI ≈ U Σ Vᵀ`, where `U` and `V` are orthogonal and `Σ` is diagonal with decreasing positive values (the singular values). Keeping only the top `k` components (`k = 100` here) discards the dimensions that carry the least variance — a principled, non-parametric form of dimensionality reduction, much older than neural embeddings. The standard heuristic for producing word embeddings from the SVD is to use `U · √Σ` (the left singular vectors scaled by the square root of the singular values), which rebalances the signal between the two factors symmetrically rather than putting all the variance in one of them. The singular value spectrum plot in `images/singular_values.png` shows why truncation at 100 is reasonable: the top 50 singular values account for the vast majority of the total variance.
+Truncated SVD decomposes the PPMI matrix as `PPMI ≈ U Σ Vᵀ`, where `U` and `V` are orthogonal and `Σ` is diagonal with decreasing positive values (the singular values). Keeping only the top `k` components (`k = 100` here) discards the dimensions that carry the least variance — a principled, non-parametric form of dimensionality reduction, much older than neural embeddings. The standard heuristic for producing word embeddings from the SVD is to use `U · √Σ` (the left singular vectors scaled by the square root of the singular values), which rebalances the signal between the two factors symmetrically rather than putting all the variance in one of them. The singular value spectrum plot in `Image/singular_values.png` shows why truncation at 100 is reasonable: the top 50 singular values account for the vast majority of the total variance.
 
 ## 4. Alternating Least Squares (ALS)
 
@@ -34,7 +34,7 @@ The key structural insight: **if you hold `H` fixed and minimise over `W`, the p
 W = M H (HᵀH + λI)^{-1}
 ```
 
-Similarly, holding `W` fixed gives a closed-form solution for `H`. ALS *alternates* between these two closed-form solves — one pass updating all rows of `W`, one pass updating all rows of `H` — which guarantees the objective never increases and (for this class of problem) typically converges in a small number of iterations. `images/als_convergence.png` shows this directly: the sampled reconstruction MSE drops sharply in the first epoch and fluctuates slightly thereafter (the fluctuation is noise from sampling 5% of rows, not instability in the algorithm itself). The regularisation term `λ‖W‖²_F + λ‖H‖²_F` penalises large factors, which keeps the solution numerically stable even when `M` is sparse and many rows have very few observations.
+Similarly, holding `W` fixed gives a closed-form solution for `H`. ALS *alternates* between these two closed-form solves — one pass updating all rows of `W`, one pass updating all rows of `H` — which guarantees the objective never increases and (for this class of problem) typically converges in a small number of iterations. `Image/als_convergence.png` shows this directly: the sampled reconstruction MSE drops sharply in the first epoch and fluctuates slightly thereafter (the fluctuation is noise from sampling 5% of rows, not instability in the algorithm itself). The regularisation term `λ‖W‖²_F + λ‖H‖²_F` penalises large factors, which keeps the solution numerically stable even when `M` is sparse and many rows have very few observations.
 
 ## References
 
@@ -42,3 +42,4 @@ Similarly, holding `W` fixed gives a closed-form solution for `H`. ALS *alternat
 2. Bullinaria, J. A., & Levy, J. P. (2007). *Extracting Semantic Representations from Word Co-occurrence Statistics: A Computational Study.* Behavior Research Methods. (A systematic comparison of PPMI and related reweightings.)
 3. Turney, P. D., & Pantel, P. (2010). *From Frequency to Meaning: Vector Space Models of Semantics.* JMLR. (Comprehensive survey of the field this topic opens.)
 4. Koren, Y., Bell, R., & Volinsky, C. (2009). *Matrix Factorization Techniques for Recommender Systems.* Computer. (ALS in its most widely-known deployment, with the derivation and regularisation discussion followed here.)
+

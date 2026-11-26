@@ -20,7 +20,7 @@ import nltk
 from nltk.corpus import treebank
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-IMAGE_DIR = os.path.join(HERE, "images")
+IMAGE_DIR = os.path.join(HERE, "Image")
 os.makedirs(IMAGE_DIR, exist_ok=True)
 torch.manual_seed(42); random.seed(42); np.random.seed(42)
 sys.setrecursionlimit(10000)
@@ -137,3 +137,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

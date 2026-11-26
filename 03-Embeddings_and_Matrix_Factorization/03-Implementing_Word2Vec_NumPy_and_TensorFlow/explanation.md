@@ -37,7 +37,7 @@ np.add.at(W_out, neg.reshape(-1), -lr * grad_v_neg.reshape(-1, d))
 optimizer = tf.keras.optimizers.Adam(learning_rate=lr)
 ```
 
-`theory.md` section 4 explains the bug the initial `SGD` version hit. The fix here is one line change — but it took diagnosing a perfectly flat loss curve with no error message to find it, which is why the original SGD version is preserved in `theory.md` rather than quietly replaced. The pattern "swap the optimizer to fix a gradient application bug" is worth having seen once in a real implementation.
+`README.md` section 4 explains the bug the initial `SGD` version hit. The fix here is one line change — but it took diagnosing a perfectly flat loss curve with no error message to find it, which is why the original SGD version is preserved in `README.md` rather than quietly replaced. The pattern "swap the optimizer to fix a gradient application bug" is worth having seen once in a real implementation.
 
 ## Actual results and what the low overlap means
 
@@ -53,3 +53,4 @@ mean neighbour-set overlap across 10 probe words: 1%
 ```
 
 1% overlap between the two models' top-10 neighbour sets is the expected, correct result — not a failure. Both models are genuinely training (both loss curves decrease), both are learning the same *mathematical* model from the same data with the same loss function, but `verify_gradients_numerically` passes for both, and both are converging to low loss. The near-zero overlap reflects that two randomly-initialised models learning from 600K pairs in 6 short epochs can converge to equally-valid, but arbitrarily-rotated, local minima in the same embedding space — word vector spaces have a continuous rotational symmetry (any orthogonal transformation of all vectors simultaneously leaves all cosine similarities unchanged), so there is no reason to expect any particular word to end up in the same direction, even if both models have learned equally good representations of the same underlying structure.
+

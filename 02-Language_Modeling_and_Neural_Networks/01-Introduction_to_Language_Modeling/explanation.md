@@ -40,7 +40,7 @@ def perplexity(self, encoded_sentences):
     return math.exp(-total_log_prob / total_tokens)
 ```
 
-This is `theory.md` section 3's formula typed in directly: sum `log P(w_t)` over every scored token across the *entire* test set (not per-sentence — perplexity is normalised by total token count, so it's a single number over the whole evaluation set), negate, divide by the token count, exponentiate.
+This is `README.md` section 3's formula typed in directly: sum `log P(w_t)` over every scored token across the *entire* test set (not per-sentence — perplexity is normalised by total token count, so it's a single number over the whole evaluation set), negate, divide by the token count, exponentiate.
 
 ## Actual results
 
@@ -56,3 +56,4 @@ Unigram model perplexity:  train = 350.1   test = 336.4
 350 is a real number worth holding onto for Topics 2.2 and 2.3 — it is the number to beat. It is dramatically better than the 5,003 a model with literally no information would get (the unigram model has clearly learned *something*: that `the` is far more likely than `aardvark`), but it is also obviously weak: 350 "equally likely options" at every position in a sentence is a model that has thrown away the single most informative thing about predicting the next word — what the previous word *was*. That gap is exactly what conditioning on one word of context (Topic 2.2's bigram model) exists to close.
 
 The 11.39% `<unk>` rate quantifies Zipf's long tail concretely: more than one word in nine, even in the *training* data the vocabulary was built from, falls outside the 5,000 most common words. (Test set `<unk>` exposure is necessarily a little different again, since test sentences can contain words never seen in training at all — not just rare ones.)
+

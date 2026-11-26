@@ -22,11 +22,14 @@ h_parent = tanh( tensor_product_term + standard_linear_term + bias )
 
 The standard linear term is identical to the TNN; the tensor product term adds `O(d^3)` additional parameters (versus `O(d^2)` for the linear part alone), which is what gives the RNTN its expressiveness and its computational cost.
 
-## 3. Training on the Stanford Sentiment Treebank
+## 3. Historical results on the Stanford Sentiment Treebank
 
 Socher et al. report that the RNTN achieves 85.4% fine-grained (5-class) sentiment accuracy on SST's root nodes and 80.7% at all tree nodes — substantially outperforming the plain TNN (75.9% root / 74.6% all nodes) and matching or exceeding all non-neural baselines of the time. The gains are concentrated precisely on the negation and compositional constructions that the tensor term is designed to handle.
+
+These are results reported by the paper, not results produced by this repository's implementation. The current script trains on Penn Treebank parses with weak binary labels derived from a small hand-written sentiment word list. It is an architecture demonstration and is not comparable to the SST benchmark results above.
 
 ## References
 
 1. Socher, R., Perelygin, A., Wu, J., Chuang, J., Manning, C. D., Ng, A., & Potts, C. (2013). *Recursive Deep Models for Semantic Compositionality Over a Sentiment Treebank.* EMNLP. (The original RNTN paper; the SST dataset; all accuracy figures above.)
 2. Socher, R., Lin, C. C., Ng, A., & Manning, C. (2011). *Parsing Natural Scenes and Natural Language with Recursive Neural Networks.* ICML. (The predecessor TNN this topic compares against.)
+

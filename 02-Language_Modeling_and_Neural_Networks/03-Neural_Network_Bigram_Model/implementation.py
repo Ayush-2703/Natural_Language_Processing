@@ -21,11 +21,11 @@ import torch.nn as nn
 from torch.utils.data import DataLoader, TensorDataset
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-IMAGE_DIR = os.path.join(HERE, "images")
+IMAGE_DIR = os.path.join(HERE, "Image")
 os.makedirs(IMAGE_DIR, exist_ok=True)
 
 DATASET_PATH = os.path.join(
-    HERE, "..", "2.1-Introduction-to-Language-Modeling", "artifacts", "lm_dataset.pkl"
+    HERE, "..", "01-Introduction_to_Language_Modeling", "artifacts", "lm_dataset.pkl"
 )
 SEED = 42
 torch.manual_seed(SEED)
@@ -39,7 +39,7 @@ def load_or_build_dataset():
         with open(DATASET_PATH, "rb") as f:
             return pickle.load(f)
     print("No cached dataset found -- rebuilding from Topic 2.1's recipe...")
-    sys.path.insert(0, os.path.join(HERE, "..", "2.1-Introduction-to-Language-Modeling"))
+    sys.path.insert(0, os.path.join(HERE, "..", "01-Introduction_to_Language_Modeling"))
     from implementation import build_and_cache_dataset  # noqa: E402
     return build_and_cache_dataset()
 
@@ -54,12 +54,12 @@ def compute_baselines(dataset):
     since it's the only "implementation" on sys.path at that point; Topic
     2.2's pieces are then loaded explicitly by file path under a distinct
     module name to avoid the clash."""
-    sys.path.insert(0, os.path.join(HERE, "..", "2.1-Introduction-to-Language-Modeling"))
+    sys.path.insert(0, os.path.join(HERE, "..", "01-Introduction_to_Language_Modeling"))
     from implementation import UnigramModel  # Topic 2.1
 
     import importlib.util
     spec = importlib.util.spec_from_file_location(
-        "topic_2_2_impl", os.path.join(HERE, "..", "2.2-Bigrams-and-Language-Constructs", "implementation.py")
+        "topic_2_2_impl", os.path.join(HERE, "..", "02-Bigrams_and_Language_Constructs", "implementation.py")
     )
     topic_2_2 = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(topic_2_2)
@@ -273,3 +273,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

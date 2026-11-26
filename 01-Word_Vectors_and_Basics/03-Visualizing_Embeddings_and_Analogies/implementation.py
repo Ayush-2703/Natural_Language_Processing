@@ -26,11 +26,11 @@ from sklearn.decomposition import PCA
 from sklearn.manifold import TSNE
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-IMAGE_DIR = os.path.join(HERE, "images")
+IMAGE_DIR = os.path.join(HERE, "Image")
 os.makedirs(IMAGE_DIR, exist_ok=True)
 
 W2V_PATH = os.path.join(
-    HERE, "..", "1.1-Introduction-to-Word-Vectors-and-Analogies", "artifacts", "word2vec_phase1.model"
+    HERE, "..", "01-Introduction_to_Word_Vectors_and_Analogies", "artifacts", "word2vec_phase1.model"
 )
 
 
@@ -177,3 +177,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

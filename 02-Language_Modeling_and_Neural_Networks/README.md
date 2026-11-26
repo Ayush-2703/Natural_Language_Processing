@@ -10,7 +10,7 @@
 
 ---
  
-> **🚧 Status: scaffolding only.** The three topic folders and this module README exist, but the theory write-ups, `implementation.py` files, `explanation.md` walkthroughs, and diagrams have not been added yet. Everything below describes the **planned** scope and structure for this phase — it deliberately does not claim results, datasets-in-hand, or images that don't exist yet. See [Build Progress](#build-progress) for exactly what's outstanding.
+This phase has three implemented topics covering unigram, count-based bigram, and neural bigram language models. Each topic folder contains a README, implementation, and explanation. See [Build Progress](#build-progress) for file availability.
 
 ---
 
@@ -19,8 +19,8 @@
 - [Overview](#overview)
 - [The Arc of This Phase](#the-arc-of-this-phase)
 - [Topics at a Glance](#topics-at-a-glance)
-- [Planned Folder Structure](#planned-folder-structure)
-- [Datasets Planned for This Phase](#datasets-planned-for-this-phase)
+- [Repository Structure](#repository-structure)
+- [Dataset](#dataset)
 - [Build Progress](#build-progress)
 - [Getting Started](#getting-started)
 - [Key References](#key-references)
@@ -54,35 +54,19 @@ The throughline: start with the simplest possible statistical model of language 
 
 This mirrors the [lab-practicals mapping](../README.md#lab-practicals-mapping) already listed in the root README: Lab 6 (bigram frequency language model) → Topic 2.2, Lab 7 (neural bigram language model) → Topic 2.3.
 
-## Planned Folder Structure
+## Repository Structure
 
-Once populated, each topic will follow the same four-part pattern as Phase 1 — a theory `README.md`, a runnable `implementation.py`, a line-by-line `explanation.md`, and an `Image/` folder of diagrams and generated plots:
+Each topic folder contains its own `README.md`, `implementation.py`, and `explanation.md`. The `Image/` and `artifacts/` folders hold figures and generated cache files where applicable.
 
-```
-02-Language_Modeling_and_Neural_Networks/
-├── README.md                                    (this file)
-│
-├── 01-Introduction_to_Language_Modeling/
-│   └── README.md            — currently empty; theory to be added
-│
-├── 02-Bigrams_and_Language_Constructs/
-│   └── README.md            — currently empty; theory, implementation.py,
-│                               explanation.md, and Image/ to be added
-│
-└── 03-Neural_Network_Bigram_Model/
-    └── README.md            — currently empty; theory, implementation.py,
-                                 explanation.md, and Image/ to be added
-```
+## Dataset
 
-## Datasets Planned for This Phase
-
-Per the [root README's dataset table](../README.md#datasets-used), this phase is scoped to use the **Brown** and/or **Reuters** corpora via `nltk.corpus` — both are already covered by the repo-wide `nltk.download` step in [Getting Started](#getting-started) below, so no additional setup will be needed once implementation begins.
+This phase uses the **Brown corpus** via `nltk.corpus`. Topic 2.1 downloads it on first run and caches a shared train/test split for the later topics.
 
 ## Build Progress
 
-- ✅ 2.1 — Introduction to Language Modeling: theory
-- ✅ 2.2 — Bigrams and Language Constructs: theory, implementation, explanation, diagrams
-- ✅ 2.3 — Neural Network Bigram Model: theory, implementation, explanation, diagrams
+- [x] 2.1 — Introduction to Language Modeling: README, implementation, explanation
+- [x] 2.2 — Bigrams and Language Constructs: README, implementation, explanation
+- [x] 2.3 — Neural Network Bigram Model: README, implementation, explanation
 
 ## Getting Started
 
@@ -96,12 +80,12 @@ python -m venv venv
 source venv/bin/activate          # Windows: venv\Scripts\activate
 
 pip install -r requirements.txt
-python -c "import nltk; [nltk.download(p) for p in ['punkt', 'brown', 'reuters']]"
+python -c "import nltk; [nltk.download(p) for p in ['brown']]"
 
 cd 02-Language_Modeling_and_Neural_Networks
 ```
 
-There's no `implementation.py` to run in this phase yet — check the [Build Progress](#build-progress) checklist above for what's still outstanding.
+Run a topic's `implementation.py` from its topic folder. Run Topic 2.1 first to build the shared dataset cache; Topics 2.2 and 2.3 can rebuild it if it is missing.
 
 ## Key References
 
@@ -126,3 +110,4 @@ These anchor the topics planned above; each topic's own `README.md` will cite th
 <img src="https://capsule-render.vercel.app/api?type=waving&color=0:18181B,100:3F3F46&height=100&section=footer" width="100%"/>
 
 </div>
+
